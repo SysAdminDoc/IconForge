@@ -4,6 +4,9 @@ All notable changes to IconForge will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+- Opening the site no longer deletes the offline copies of other sites hosted at the same address.
+
 ## [v0.5.0] - 2026-07-29
 
 ### Changed

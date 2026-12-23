@@ -36,7 +36,7 @@ assert(appSource.includes('const APP_VERSION = globalThis.ICONFORGE_VERSION;'));
 assert(workerSource.startsWith("importScripts('./version.js');"), 'service worker must load canonical version before declaring its cache');
 assert(workerSource.includes('const CACHE_NAME = `iconforge-${globalThis.ICONFORGE_VERSION}`;'));
 assert(workerSource.includes("'./version.js'"), 'service worker shell cache must include version.js');
-assert(workerSource.includes("keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))"), 'activation must remove obsolete version caches');
+assert(workerSource.includes("keys.filter(k => k.startsWith('iconforge-') && k !== CACHE_NAME).map(k => caches.delete(k))"), 'activation must remove obsolete version caches');
 assert(workerSource.includes("e.data?.type === 'SKIP_WAITING'"), 'waiting workers must support user-controlled activation');
 const updateAction = appSource.match(/btnReloadUpdate\.addEventListener\('click', \(\) => \{([\s\S]*?)\n\}\);/)?.[1] || '';
 assert(updateAction.includes('saveDraftState({ silent: true })'), 'update reload must preserve an eligible draft first');
